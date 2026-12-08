@@ -14,7 +14,7 @@ import { GitWorktreeService } from '@codesync/git-worktree';
 import { GitHubBackupService } from '../services/github-backup.js';
 import { GitHubAuthService, GitHubUser, GitHubRepo } from '../services/github-auth.js';
 import { showNativeFolderPicker } from '../utils/native-dialog.js';
-import { generateCssVariables, fontFaceStyles, componentStyles, icons } from '@codesync/ui';
+import { generateCssVariables, fontFaceStyles, componentStyles, icons, darkTokens } from '@codesync/ui';
 import {
   deriveWorkspaceKey,
   computeWorkspaceFingerprint,
@@ -3328,12 +3328,20 @@ export class DesktopServer {
     const initialStep = isJoinMode ? 'JOIN_PROJECT' : this.currentStep;
 
     return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Codiwi — Real-Time Automatic Code Synchronization</title>
+  <script>
+    // Apply the saved theme before first paint. A cookie (not localStorage) keeps
+    // the choice when the desktop port changes between launches.
+    (function () {
+      var saved = document.cookie.match(/(?:^|; )codiwi-theme=(light|dark)(?:;|$)/);
+      if (saved) document.documentElement.setAttribute('data-theme', saved[1]);
+    })();
+  </script>
   <style>
     ${generateCssVariables()}
     ${fontFaceStyles}
@@ -3363,10 +3371,113 @@ export class DesktopServer {
       --success: #15803d;
       --success-bg: #ecfdf5;
       --warning: #b45309;
+      --warning-tint: #fffbeb;
+      --warning-border: #fde68a;
       --danger: #dc2626;
+      --danger-tint: #fef2f2;
+      --success-border: #bbf7d0;
+      --bg-app: #fafbfc;
+      --bg-muted: #f4f5f7;
+      --bg-row-hover: #ebedf0;
+      --text-faint: #9ca3af;
+      --text-body: #374151;
+      --text-strong: #18181b;
+      --text-ink: #09090b;
+      --border-divider: #e6e8ec;
+      --border-soft: #f1f3f5;
+      --border-faint: #f3f4f6;
+      --border-tab: #eff1f4;
+      --border-control: #e2e5ea;
+      --border-chip: #e4e7ec;
+      --border-strong: #cbd5e1;
+      --border-hover: #9ca3af;
+      --border-panel: #e4e4e7;
+      --border-card: #eceef2;
+      --text-heading: #111111;
+      --text-label: #52525b;
+      --text-hint: #71717a;
+      --text-separator: #d1d5db;
+      --bg-auth: #f8fafc;
+      --bg-tabs: #f4f4f6;
+      --bg-segmented: #ececef;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --danger-text-strong: #991b1b;
+      --warning-text: #92400e;
+      --warning-chip: #fef3c7;
+      --auth-dots: #e2e8f0;
+      --border-auth: #f1f5f9;
+      --bg-brand-hover: #e8eaef;
+      --text-form-label: #1f2937;
       --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
       --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: light;
+    }
+
+    /* Dark theme: same tokens, values from the @codesync/ui dark scale. */
+    html[data-theme="dark"] {
+      --bg-canvas: ${darkTokens.canvas};
+      --bg-surface: ${darkTokens.surface};
+      --bg-surface-elevated: ${darkTokens.surfaceElevated};
+      --bg-surface-hover: ${darkTokens.surfaceHover};
+      --bg-surface-active: ${darkTokens.surfaceActive};
+      --bg-sidebar: ${darkTokens.sidebar};
+      --bg-header: ${darkTokens.header};
+      --bg-input: ${darkTokens.input};
+      --border-subtle: ${darkTokens.borderSubtle};
+      --border-active: ${darkTokens.borderActive};
+      --border-focus: ${darkTokens.borderFocus};
+      --primary: ${darkTokens.primary};
+      --primary-hover: ${darkTokens.primaryHover};
+      --primary-active: ${darkTokens.primaryActive};
+      --accent: ${darkTokens.accent};
+      --accent-subtle: ${darkTokens.accentSubtle};
+      --text-primary: ${darkTokens.textPrimary};
+      --text-secondary: ${darkTokens.textSecondary};
+      --text-muted: ${darkTokens.textMuted};
+      --success: ${darkTokens.success};
+      --success-bg: ${darkTokens.successBg};
+      --success-border: ${darkTokens.success};
+      --warning: ${darkTokens.warning};
+      --warning-tint: ${darkTokens.warningBg};
+      --warning-border: ${darkTokens.warning};
+      --danger: ${darkTokens.danger};
+      --danger-tint: ${darkTokens.dangerBg};
+      --bg-app: ${darkTokens.canvas};
+      --bg-muted: ${darkTokens.sidebar};
+      --bg-row-hover: ${darkTokens.surfaceHover};
+      --text-faint: ${darkTokens.textMuted};
+      --text-body: ${darkTokens.textSecondary};
+      --text-strong: ${darkTokens.textPrimary};
+      --text-ink: ${darkTokens.textPrimary};
+      --border-divider: ${darkTokens.borderSubtle};
+      --border-soft: ${darkTokens.borderSubtle};
+      --border-faint: ${darkTokens.borderSubtle};
+      --border-tab: ${darkTokens.borderSubtle};
+      --border-control: ${darkTokens.borderSubtle};
+      --border-chip: ${darkTokens.borderSubtle};
+      --border-strong: ${darkTokens.borderActive};
+      --border-hover: ${darkTokens.borderActive};
+      --border-panel: ${darkTokens.borderSubtle};
+      --border-card: ${darkTokens.borderSubtle};
+      --text-heading: ${darkTokens.textPrimary};
+      --text-label: ${darkTokens.textSecondary};
+      --text-hint: ${darkTokens.textMuted};
+      --text-separator: ${darkTokens.borderActive};
+      --bg-auth: ${darkTokens.canvas};
+      --bg-tabs: ${darkTokens.sidebar};
+      --bg-segmented: ${darkTokens.surfaceElevated};
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --danger-text: #fca5a5;
+      --danger-text-strong: #fecaca;
+      --warning-text: #fcd34d;
+      --warning-chip: ${darkTokens.warningBg};
+      --auth-dots: ${darkTokens.borderSubtle};
+      --border-auth: ${darkTokens.borderSubtle};
+      --bg-brand-hover: ${darkTokens.surfaceHover};
+      --text-form-label: ${darkTokens.textPrimary};
+      color-scheme: dark;
     }
 
     *, *::before, *::after {
@@ -3379,7 +3490,7 @@ export class DesktopServer {
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
-      background: #ffffff !important;
+      background: var(--bg-surface) !important;
       color: var(--text-primary) !important;
       font-family: var(--font-sans) !important;
       font-size: 14px;
@@ -3405,9 +3516,9 @@ export class DesktopServer {
 
     /* BUTTONS */
     .btn {
-      background: #18181b !important;
+      background: var(--primary) !important;
       color: #ffffff !important;
-      border: 1px solid #18181b !important;
+      border: 1px solid var(--border-focus) !important;
       border-radius: 8px;
       height: 36px;
       padding: 0 15px;
@@ -3424,25 +3535,25 @@ export class DesktopServer {
       white-space: nowrap;
       user-select: none;
     }
-    .btn:hover { background: #27272a !important; border-color: #27272a !important; }
+    .btn:hover { background: var(--primary-hover) !important; border-color: var(--primary-hover) !important; }
     .btn:active { transform: scale(0.985); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .btn-secondary, .btn-outline, .btn-github, .btn-google, .btn-picker {
-      background: #ffffff !important;
-      color: #18181b !important;
-      border: 1px solid #e2e5ea !important;
+      background: var(--bg-surface) !important;
+      color: var(--text-strong) !important;
+      border: 1px solid var(--border-control) !important;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     .btn-secondary:hover, .btn-outline:hover, .btn-github:hover, .btn-google:hover, .btn-picker:hover {
-      background: #f9fafb !important;
-      border-color: #cbd5e1 !important;
+      background: var(--bg-surface-elevated) !important;
+      border-color: var(--border-strong) !important;
     }
     .btn-compact { height: 36px; padding: 0 16px; font-size: 13px; font-weight: 500; width: auto !important; }
     .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; font-weight: 500; width: auto !important; border-radius: 7px; }
     .btn-link {
       background: transparent !important;
       border: none !important;
-      color: #4b5563;
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
@@ -3454,14 +3565,14 @@ export class DesktopServer {
       gap: 4px;
       transition: color 0.14s ease;
     }
-    .btn-link:hover { color: #111827; }
+    .btn-link:hover { color: var(--text-primary); }
     .btn-back {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: transparent;
       border: none;
-      color: #4b5563;
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
@@ -3470,11 +3581,11 @@ export class DesktopServer {
       cursor: pointer;
       transition: color 0.14s ease;
     }
-    .btn-back:hover { color: #111827; }
+    .btn-back:hover { color: var(--text-primary); }
     .btn-icon-ghost {
       background: transparent;
       border: none;
-      color: #6b7280;
+      color: var(--text-muted);
       cursor: pointer;
       padding: 5px;
       border-radius: 6px;
@@ -3483,121 +3594,121 @@ export class DesktopServer {
       justify-content: center;
       transition: background-color 0.14s ease, color 0.14s ease;
     }
-    .btn-icon-ghost:hover { background: #f3f4f6; color: #111827; }
+    .btn-icon-ghost:hover { background: var(--bg-surface-hover); color: var(--text-primary); }
 
     /* DESKTOP 2-PANE SHELL */
-    .app-viewport { position: fixed; inset: 0; width: 100vw; height: 100vh !important; display: flex; background: #fafbfc; overflow: hidden; }
+    .app-viewport { position: fixed; inset: 0; width: 100vw; height: 100vh !important; display: flex; background: var(--bg-app); overflow: hidden; }
     .app-shell { display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
-    .app-sidebar { width: 244px; background: #f4f5f7; border-right: 1px solid #e4e7ec; display: flex; flex-direction: column; flex-shrink: 0; height: 100%; user-select: none; overflow: hidden; }
-    .sb-top { height: 54px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e6e8ec; flex-shrink: 0; }
-    .brand-btn { background: transparent; border: none; padding: 5px 7px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 700; color: #111827; letter-spacing: -0.02em; transition: background-color 0.14s ease; }
-    .brand-btn:hover { background: #e8eaef; }
-    .sb-icon-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid #e2e5ea; background: #ffffff; color: #4b5563; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s ease; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
-    .sb-icon-btn:hover { background: #ffffff; color: #111827; border-color: #cbd5e1; }
+    .app-sidebar { width: 244px; background: var(--bg-muted); border-right: 1px solid var(--border-chip); display: flex; flex-direction: column; flex-shrink: 0; height: 100%; user-select: none; overflow: hidden; }
+    .sb-top { height: 54px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-divider); flex-shrink: 0; }
+    .brand-btn { background: transparent; border: none; padding: 5px 7px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; transition: background-color 0.14s ease; }
+    .brand-btn:hover { background: var(--bg-brand-hover); }
+    .sb-icon-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-control); background: var(--bg-surface); color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s ease; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+    .sb-icon-btn:hover { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
 
     .sb-nav { padding: 10px 10px 6px; display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
-    .sb-item { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 13px; font-weight: 500; color: #4b5563; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 9px; transition: all 0.14s ease; }
-    .sb-item:hover { background: #ebedf0; color: #111827; }
-    .sb-item.active { background: #ffffff; border-color: #e4e7ec; color: #09090b; font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+    .sb-item { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px 10px; font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 9px; transition: all 0.14s ease; }
+    .sb-item:hover { background: var(--bg-row-hover); color: var(--text-primary); }
+    .sb-item.active { background: var(--bg-surface); border-color: var(--border-chip); color: var(--text-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
 
-    .sb-divider { height: 1px; background: #e6e8ec; margin: 8px 14px 4px; flex-shrink: 0; }
-    .sb-section-hdr { padding: 8px 14px 4px; font-size: 11px; font-weight: 600; color: #6b7280; display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sb-divider { height: 1px; background: var(--border-divider); margin: 8px 14px 4px; flex-shrink: 0; }
+    .sb-section-hdr { padding: 8px 14px 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; letter-spacing: 0.04em; text-transform: uppercase; }
     .sb-search-wrap { padding: 4px 10px 6px; }
-    .sb-search { width: 100%; height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid #dfe2e7; background: #ffffff; font-family: inherit; font-size: 12.5px; color: #111827; outline: none; transition: border-color 0.14s ease, box-shadow 0.14s ease; }
-    .sb-search::placeholder { color: #9ca3af; }
-    .sb-search:focus { border-color: #18181b; box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.06); }
+    .sb-search { width: 100%; height: 30px; padding: 0 9px; border-radius: 7px; border: 1px solid #dfe2e7; background: var(--bg-surface); font-family: inherit; font-size: 12.5px; color: var(--text-primary); outline: none; transition: border-color 0.14s ease, box-shadow 0.14s ease; }
+    .sb-search::placeholder { color: var(--text-faint); }
+    .sb-search:focus { border-color: var(--border-focus); box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.06); }
     .sb-scroll { flex: 1; overflow-y: auto; padding: 2px 10px 10px; display: flex; flex-direction: column; gap: 2px; min-height: 0; }
-    .sb-repo-row { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 6px 9px; font-family: inherit; font-size: 12.5px; color: #4b5563; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.13s ease; }
-    .sb-repo-row:hover { background: #ebedf0; color: #111827; }
-    .sb-repo-row.active { background: #ffffff; border-color: #e4e7ec; color: #09090b; font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
-    .sb-repo-row svg { flex-shrink: 0; color: #9ca3af; transition: color 0.13s ease; }
-    .sb-repo-row:hover svg, .sb-repo-row.active svg { color: #374151; }
+    .sb-repo-row { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 6px 9px; font-family: inherit; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.13s ease; }
+    .sb-repo-row:hover { background: var(--bg-row-hover); color: var(--text-primary); }
+    .sb-repo-row.active { background: var(--bg-surface); border-color: var(--border-chip); color: var(--text-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+    .sb-repo-row svg { flex-shrink: 0; color: var(--text-faint); transition: color 0.13s ease; }
+    .sb-repo-row:hover svg, .sb-repo-row.active svg { color: var(--text-body); }
     .sb-repo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
 
-    .sb-footer { padding: 11px 14px; border-top: 1px solid #e6e8ec; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; background: #f4f5f7; }
-    .user-avatar { width: 26px; height: 26px; border-radius: 9999px !important; border: 1px solid #d1d5db; object-fit: cover; flex-shrink: 0; }
-    .avatar-placeholder { width: 26px; height: 26px; border-radius: 9999px !important; background: #18181b; color: #ffffff; border: none; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sb-footer { padding: 11px 14px; border-top: 1px solid var(--border-divider); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; background: var(--bg-muted); }
+    .user-avatar { width: 26px; height: 26px; border-radius: 9999px !important; border: 1px solid var(--border-active); object-fit: cover; flex-shrink: 0; }
+    .avatar-placeholder { width: 26px; height: 26px; border-radius: 9999px !important; background: var(--primary); color: #ffffff; border: none; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    .app-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fafbfc; height: 100%; overflow: hidden; }
-    .pane-header { height: 54px; padding: 0 28px; border-bottom: 1px solid #e6e8ec; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; background: #ffffff; }
-    .pane-title { font-size: 14.5px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 8px; min-width: 0; letter-spacing: -0.015em; }
-    .pane-body { flex: 1; overflow-y: auto; padding: 24px 32px 42px; background: #fafbfc; }
+    .app-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg-app); height: 100%; overflow: hidden; }
+    .pane-header { height: 54px; padding: 0 28px; border-bottom: 1px solid var(--border-divider); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; background: var(--bg-surface); }
+    .pane-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 8px; min-width: 0; letter-spacing: -0.015em; }
+    .pane-body { flex: 1; overflow-y: auto; padding: 24px 32px 42px; background: var(--bg-app); }
     .pane-narrow { max-width: 620px; width: 100%; margin: 0 auto; }
     .pane-medium { max-width: 1120px; width: 100%; }
 
     /* ENTERPRISE SURFACE CARDS, METRICS & TOGGLES */
-    .dash-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); margin-bottom: 14px; }
-    .dash-card-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f3f5; margin-bottom: 10px; }
+    .dash-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); margin-bottom: 14px; }
+    .dash-card-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; }
     .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
     @media (max-width: 860px) { .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .metric-tile { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 11px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); min-width: 0; }
-    .metric-tile-label { font-size: 11.5px; font-weight: 500; color: #6b7280; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; }
-    .metric-tile-val { font-size: 14px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .metric-tile-sub { font-size: 11.5px; color: #6b7280; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .metric-tile { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 11px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03); min-width: 0; }
+    .metric-tile-label { font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; }
+    .metric-tile-val { font-size: 14px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .metric-tile-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .badge-amber { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 9999px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-green { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: #ecfdf5; color: #15803d; border: 1px solid #bbf7d0; }
-    .badge-red { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .badge-role { display: inline-flex; align-items: center; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; }
+    .badge-amber { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 9999px; background: var(--warning-chip); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge-green { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-red { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: var(--danger-tint); color: var(--danger-text); border: 1px solid var(--danger-border); }
+    .badge-role { display: inline-flex; align-items: center; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: var(--bg-surface-hover); color: var(--text-body); border: 1px solid var(--border-subtle); }
 
-    .switch-btn { position: relative; width: 38px; height: 22px; border-radius: 9999px; border: none; background: #d1d5db; cursor: pointer; transition: background-color 0.16s ease; padding: 0; flex-shrink: 0; }
-    .switch-btn.on { background: #18181b; }
-    .switch-thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.18); transition: transform 0.16s ease; }
+    .switch-btn { position: relative; width: 38px; height: 22px; border-radius: 9999px; border: none; background: var(--border-active); cursor: pointer; transition: background-color 0.16s ease; padding: 0; flex-shrink: 0; }
+    .switch-btn.on { background: var(--primary); }
+    .switch-thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-surface); box-shadow: 0 1px 2px rgba(0,0,0,0.18); transition: transform 0.16s ease; }
     .switch-btn.on .switch-thumb { transform: translateX(16px); }
-    .filter-pill-bar { display: inline-flex; gap: 4px; background: #f3f4f6; padding: 3px; border-radius: 8px; }
-    .filter-pill { border: none; background: transparent; color: #6b7280; font-family: inherit; font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
-    .filter-pill.active { background: #ffffff; color: #111827; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06); font-weight: 600; }
+    .filter-pill-bar { display: inline-flex; gap: 4px; background: var(--bg-surface-hover); padding: 3px; border-radius: 8px; }
+    .filter-pill { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 11.5px; font-weight: 500; padding: 3px 9px; border-radius: 6px; cursor: pointer; }
+    .filter-pill.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06); font-weight: 600; }
 
     /* TYPOGRAPHY & INPUTS */
-    .card-heading { font-size: 20px; font-weight: 600; color: #111827; margin: 0 0 4px; letter-spacing: -0.02em; }
-    .card-desc { font-size: 13px; color: #6b7280; line-height: 1.5; margin: 0; }
+    .card-heading { font-size: 20px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px; letter-spacing: -0.02em; }
+    .card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0; }
     .form-group { margin-bottom: 15px; }
-    .label { display: block; font-size: 13px; font-weight: 500; color: #1f2937; margin-bottom: 6px; }
+    .label { display: block; font-size: 13px; font-weight: 500; color: var(--text-form-label); margin-bottom: 6px; }
     .input {
       width: 100%;
-      background: #ffffff !important;
-      border: 1px solid #d1d5db !important;
+      background: var(--bg-surface) !important;
+      border: 1px solid var(--border-active) !important;
       border-radius: 8px;
       padding: 0 12px;
       height: 38px;
-      color: #111827 !important;
+      color: var(--text-primary) !important;
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
     }
-    .input::placeholder { color: #9ca3af !important; }
-    .input:hover { border-color: #9ca3af !important; }
-    .input:focus { border-color: #18181b !important; box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.07) !important; }
+    .input::placeholder { color: var(--text-faint) !important; }
+    .input:hover { border-color: var(--border-hover) !important; }
+    .input:focus { border-color: var(--border-focus) !important; box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.07) !important; }
     textarea.input { height: auto; padding: 10px 12px; }
-    .input-readonly { background: #f9fafb !important; color: #4b5563 !important; font-family: var(--font-mono); font-size: 12.5px; }
-    .status-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 9999px; background: #f3f4f6 !important; border: 1px solid #e5e7eb !important; color: #374151 !important; }
+    .input-readonly { background: var(--bg-surface-elevated) !important; color: var(--text-secondary) !important; font-family: var(--font-mono); font-size: 12.5px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 9999px; background: var(--bg-surface-hover) !important; border: 1px solid var(--border-subtle) !important; color: var(--text-body) !important; }
 
     /* TABS & SEGMENTED CONTROLS */
-    .tab-bar { display: flex; gap: 4px; background: #f4f4f6; padding: 4px; border-radius: 9px; margin-bottom: 18px; }
-    .tab-underline { flex: 1; background: transparent; border: none; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-weight: 500; color: #6b7280; cursor: pointer; font-family: inherit; transition: background-color 0.16s var(--ease-out), color 0.16s ease, box-shadow 0.16s ease; }
-    .tab-underline:hover { color: #111827; }
-    .tab-underline.active { background: #ffffff; color: #111827; font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+    .tab-bar { display: flex; gap: 4px; background: var(--bg-tabs); padding: 4px; border-radius: 9px; margin-bottom: 18px; }
+    .tab-underline { flex: 1; background: transparent; border: none; border-radius: 6px; padding: 7px 12px; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; font-family: inherit; transition: background-color 0.16s var(--ease-out), color 0.16s ease, box-shadow 0.16s ease; }
+    .tab-underline:hover { color: var(--text-primary); }
+    .tab-underline.active { background: var(--bg-surface); color: var(--text-primary); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
 
-    .tabs-bar { display: flex; gap: 22px; border-bottom: 1px solid #eff1f4; padding: 0 28px; flex-shrink: 0; background: #ffffff; }
-    .tab-item { background: transparent; border: none; border-bottom: 2px solid transparent; padding: 11px 0; font-family: inherit; font-size: 13px; font-weight: 500; color: #6b7280; cursor: pointer; margin-bottom: -1px; transition: color 0.14s ease, border-color 0.14s ease; }
-    .tab-item:hover { color: #111827; }
-    .tab-item.active { color: #111827; border-bottom-color: #18181b; font-weight: 600; }
+    .tabs-bar { display: flex; gap: 22px; border-bottom: 1px solid var(--border-tab); padding: 0 28px; flex-shrink: 0; background: var(--bg-surface); }
+    .tab-item { background: transparent; border: none; border-bottom: 2px solid transparent; padding: 11px 0; font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; margin-bottom: -1px; transition: color 0.14s ease, border-color 0.14s ease; }
+    .tab-item:hover { color: var(--text-primary); }
+    .tab-item.active { color: var(--text-primary); border-bottom-color: var(--border-focus); font-weight: 600; }
 
     /* MY PROJECTS HEADER & CLEAN PROJECT CARDS */
     .projects-hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
-    .projects-title { font-size: 22px; font-weight: 600; color: #111827; letter-spacing: -0.025em; margin: 0 0 4px; }
-    .projects-sub { font-size: 13.5px; color: #6b7280; margin: 0; }
+    .projects-title { font-size: 22px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.025em; margin: 0 0 4px; }
+    .projects-sub { font-size: 13.5px; color: var(--text-muted); margin: 0; }
     .search-input-wrap { position: relative; width: 240px; flex-shrink: 0; }
-    .search-input-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+    .search-input-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-faint); pointer-events: none; }
     .search-input-wrap .input { padding-left: 34px !important; height: 34px; font-size: 13px; border-radius: 8px; }
 
     .proj-list {
       display: flex;
       flex-direction: column;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
@@ -3608,135 +3719,135 @@ export class DesktopServer {
       justify-content: space-between;
       gap: 18px;
       padding: 13px 18px;
-      border-bottom: 1px solid #f1f3f5;
+      border-bottom: 1px solid var(--border-soft);
       cursor: pointer;
       transition: background-color 0.14s ease;
     }
     .proj-item:last-child { border-bottom: none; }
-    .proj-item:hover { background: #f9fafb; }
+    .proj-item:hover { background: var(--bg-surface-elevated); }
     .proj-item-left { display: flex; align-items: center; gap: 12px; min-width: 180px; max-width: 280px; flex-shrink: 0; }
-    .proj-icon-box { width: 34px; height: 34px; border-radius: 9px; background: #f4f5f7; border: 1px solid #eceef2; display: flex; align-items: center; justify-content: center; color: #18181b; flex-shrink: 0; }
-    .proj-card-title { font-size: 14.5px; font-weight: 600; color: #111827; letter-spacing: -0.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .proj-pill-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: #ecfdf5; border: 1px solid #bbf7d0; color: #15803d; flex-shrink: 0; }
-    .proj-pill-neutral { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: #f4f4f5; border: 1px solid #e5e7eb; color: #4b5563; flex-shrink: 0; }
+    .proj-icon-box { width: 34px; height: 34px; border-radius: 9px; background: var(--bg-muted); border: 1px solid var(--border-card); display: flex; align-items: center; justify-content: center; color: var(--text-strong); flex-shrink: 0; }
+    .proj-card-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .proj-pill-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success); flex-shrink: 0; }
+    .proj-pill-neutral { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 9999px; background: var(--accent-subtle); border: 1px solid var(--border-subtle); color: var(--text-secondary); flex-shrink: 0; }
     .sync-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .sync-dot.online { background: #16a34a; }
-    .sync-dot.idle { background: #9ca3af; }
+    .sync-dot.idle { background: var(--text-faint); }
 
     .proj-path-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 5px 10px;
-      background: #f9fafb;
+      background: var(--bg-surface-elevated);
       border-radius: 7px;
       font-size: 12px;
-      color: #4b5563;
+      color: var(--text-secondary);
       cursor: pointer;
       transition: background-color 0.14s ease, color 0.14s ease;
       flex: 1;
       min-width: 0;
       max-width: 420px;
     }
-    .proj-path-btn:hover { background: #eef0f4; color: #111827; }
-    .proj-path-btn svg { color: #6b7280; flex-shrink: 0; }
-    .proj-path-text { font-family: var(--font-mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; color: #4b5563; }
+    .proj-path-btn:hover { background: #eef0f4; color: var(--text-primary); }
+    .proj-path-btn svg { color: var(--text-muted); flex-shrink: 0; }
+    .proj-path-text { font-family: var(--font-mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; color: var(--text-secondary); }
     .proj-item-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .btn-chip-action { background: #ffffff; border: 1px solid #e5e7eb; color: #374151; border-radius: 7px; padding: 0 11px; height: 29px; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease; white-space: nowrap; }
-    .btn-chip-action:hover { background: #f9fafb; border-color: #cbd5e1; color: #111827; }
-    .btn-remove-ghost { background: transparent; border: none; color: #9ca3af; font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 5px 8px; border-radius: 6px; font-family: inherit; transition: color 0.14s ease, background-color 0.14s ease; }
-    .btn-remove-ghost:hover { color: #dc2626; background: #fef2f2; }
+    .btn-chip-action { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-body); border-radius: 7px; padding: 0 11px; height: 29px; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease; white-space: nowrap; }
+    .btn-chip-action:hover { background: var(--bg-surface-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+    .btn-remove-ghost { background: transparent; border: none; color: var(--text-faint); font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 5px 8px; border-radius: 6px; font-family: inherit; transition: color 0.14s ease, background-color 0.14s ease; }
+    .btn-remove-ghost:hover { color: var(--danger); background: var(--danger-tint); }
 
-    .proj-empty { border: 1px solid #e5e7eb; border-radius: 16px; padding: 56px 28px; text-align: center; background: #fbfbfc; max-width: 480px; margin: 28px auto 0; }
+    .proj-empty { border: 1px solid var(--border-subtle); border-radius: 16px; padding: 56px 28px; text-align: center; background: #fbfbfc; max-width: 480px; margin: 28px auto 0; }
 
     /* SETUP PANEL & LOCATION CARD */
-    .setup-panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px 26px; box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.05); }
+    .setup-panel { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 24px 26px; box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.05); }
     .vis-pills { display: inline-flex; gap: 6px; margin-top: 10px; }
-    .vis-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 9999px; border: 1px solid #e5e7eb; background: #ffffff; color: #4b5563; font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
-    .vis-pill:hover { border-color: #9ca3af; color: #111827; }
-    .vis-pill.active { border-color: #18181b; background: #18181b; color: #ffffff; }
+    .vis-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 9999px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 12.5px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
+    .vis-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .vis-pill.active { border-color: var(--border-focus); background: var(--primary); color: #ffffff; }
 
-    .explorer-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; background: #fafbfc; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
-    .explorer-card:hover { border-color: #cbd5e1; background: #f4f5f7; }
-    .explorer-card.ready { border-color: #d1d5db; background: #f9fafb; }
-    .explorer-card-icon { width: 34px; height: 34px; border-radius: 8px; background: #ffffff; border: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: center; color: #4b5563; flex-shrink: 0; }
-    .explorer-card.ready .explorer-card-icon { background: #ecfdf5; border-color: #bbf7d0; color: #15803d; }
-    .explorer-card-title { font-size: 13px; font-weight: 600; color: #111827; font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .explorer-card { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; background: var(--bg-app); display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .explorer-card:hover { border-color: var(--border-strong); background: var(--bg-muted); }
+    .explorer-card.ready { border-color: var(--border-active); background: var(--bg-surface-elevated); }
+    .explorer-card-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); flex-shrink: 0; }
+    .explorer-card.ready .explorer-card-icon { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .explorer-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .explorer-card-title.prompt { font-family: var(--font-sans); font-size: 13.5px; }
-    .explorer-card-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .explorer-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .loc-quick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .loc-chip { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 9999px; padding: 4px 11px; font-size: 12px; font-weight: 500; color: #4b5563; cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
-    .loc-chip:hover { border-color: #9ca3af; color: #111827; background: #f9fafb; }
-    .loc-chip.active { background: #18181b; border-color: #18181b; color: #ffffff; }
+    .loc-chip { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 9999px; padding: 4px 11px; font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; font-family: inherit; transition: all 0.14s ease; }
+    .loc-chip:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--bg-surface-elevated); }
+    .loc-chip.active { background: var(--primary); border-color: var(--border-focus); color: #ffffff; }
 
-    .form-actions-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #f3f4f6; }
+    .form-actions-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-faint); }
 
     /* REPOSITORY PICKER LIST */
-    .repo-list-container { max-height: 184px; overflow-y: auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 9px; }
-    .repo-item { padding: 9px 12px; border-bottom: 1px solid #f3f4f6; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: background-color 0.12s ease; }
+    .repo-list-container { max-height: 184px; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 9px; }
+    .repo-item { padding: 9px 12px; border-bottom: 1px solid var(--border-faint); cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: background-color 0.12s ease; }
     .repo-item:last-child { border-bottom: none; }
-    .repo-item:hover { background: #f9fafb; }
-    .repo-item.selected { background: #f3f4f6; }
-    .repo-title { font-weight: 500; font-size: 13px; color: #111827; }
-    .repo-sub { font-size: 11.5px; color: #6b7280; }
+    .repo-item:hover { background: var(--bg-surface-elevated); }
+    .repo-item.selected { background: var(--bg-surface-hover); }
+    .repo-title { font-weight: 500; font-size: 13px; color: var(--text-primary); }
+    .repo-sub { font-size: 11.5px; color: var(--text-muted); }
 
     /* WORKSPACE DETAIL & SETTINGS */
-    .flat-section { padding: 18px 0; border-bottom: 1px solid #eff1f4; }
+    .flat-section { padding: 18px 0; border-bottom: 1px solid var(--border-tab); }
     .flat-section:last-child { border-bottom: none; }
     .content-columns { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 28px; }
     .content-columns > div { min-width: 0; }
     @media (max-width: 780px) { .content-columns { grid-template-columns: minmax(0, 1fr); } }
 
     .activity-feed { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
-    .activity-row { padding: 9px 4px; border-bottom: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; min-width: 0; }
+    .activity-row { padding: 9px 4px; border-bottom: 1px solid var(--border-faint); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; min-width: 0; }
     .dashboard-header { flex-wrap: wrap; gap: 10px; }
     .dashboard-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
     .github-menu { position:relative; }
     .github-menu summary { list-style:none; cursor:pointer; }
     .github-menu summary::-webkit-details-marker { display:none; }
-    .github-menu-items { position:absolute; right:0; top:calc(100% + 6px); z-index:10; display:grid; gap:4px; min-width:155px; padding:5px; background:#fff; border:1px solid #e5e7eb; border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.10); }
-    .overview-notice { padding:12px 14px; margin-bottom:16px; border:1px solid #e5e7eb; border-radius:10px; font-size:13px; overflow-wrap:anywhere; }
-    .overview-notice.warning { background:#fffbeb; border-color:#fde68a; }
+    .github-menu-items { position:absolute; right:0; top:calc(100% + 6px); z-index:10; display:grid; gap:4px; min-width:155px; padding:5px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:9px; box-shadow:0 8px 22px rgba(0,0,0,.10); }
+    .overview-notice { padding:12px 14px; margin-bottom:16px; border:1px solid var(--border-subtle); border-radius:10px; font-size:13px; overflow-wrap:anywhere; }
+    .overview-notice.warning { background:var(--warning-tint); border-color:var(--warning-border); }
     .conflict-preview { margin:8px 0; }
     .preview-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:6px; }
-    .preview-columns pre, .version-preview { margin:4px 0 0; padding:8px; max-height:160px; overflow:auto; background:#fff; border:1px solid #e5e7eb; border-radius:6px; font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
-    .repo-filter { display:flex; gap:3px; padding:3px; border-radius:8px; background:#ececef; margin:6px 0; }
-    .repo-filter button { flex:1; border:0; background:transparent; color:#52525b; font:inherit; padding:4px; border-radius:6px; cursor:pointer; }
-    .repo-filter button[aria-pressed="true"] { background:white; color:#18181b; box-shadow:0 1px 2px #0002; }
+    .preview-columns pre, .version-preview { margin:4px 0 0; padding:8px; max-height:160px; overflow:auto; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:6px; font-size:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .repo-filter { display:flex; gap:3px; padding:3px; border-radius:8px; background:var(--bg-segmented); margin:6px 0; }
+    .repo-filter button { flex:1; border:0; background:transparent; color:var(--text-label); font:inherit; padding:4px; border-radius:6px; cursor:pointer; }
+    .repo-filter button[aria-pressed="true"] { background:var(--bg-surface); color:var(--text-strong); box-shadow:0 1px 2px #0002; }
     .sb-repo-entry { display:flex; align-items:center; position:relative; }
     .sb-repo-entry .sb-repo-row { min-width:0; flex:1; }
-    .sb-connect { display:none; position:absolute; right:3px; background:#fff; color:#18181b; font-size:11px; border:1px solid #e4e4e7; border-radius:5px; padding:3px 6px; cursor:pointer; }
+    .sb-connect { display:none; position:absolute; right:3px; background:var(--bg-surface); color:var(--text-strong); font-size:11px; border:1px solid var(--border-panel); border-radius:5px; padding:3px 6px; cursor:pointer; }
     .sb-repo-entry:hover .sb-connect, .sb-repo-entry:focus-within .sb-connect { display:block; }
-    .project-meta { display:flex; flex-wrap:wrap; gap:4px 8px; font-size:11.5px; color:#6b7280; align-items:center; }
+    .project-meta { display:flex; flex-wrap:wrap; gap:4px 8px; font-size:11.5px; color:var(--text-muted); align-items:center; }
     .activity-row:last-child { border-bottom: none; }
-    .activity-path { font-family: var(--font-mono); color: #111827 !important; font-weight: 500; }
-    .activity-time { color: #6b7280; font-size: 12px; }
+    .activity-path { font-family: var(--font-mono); color: var(--text-primary) !important; font-weight: 500; }
+    .activity-time { color: var(--text-muted); font-size: 12px; }
     .typing-pulse { animation: typingPulse 1.2s infinite ease-in-out; }
     @keyframes typingPulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
 
     /* AUTH SCREEN */
-    .auth-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; width: 100%; padding: 2rem 1.5rem; position: relative; background-color: #f8fafc; background-image: radial-gradient(#e2e8f0 1px, transparent 1px); background-size: 22px 22px; }
-    .auth-box-modern { width: 100%; max-width: 410px; background: #ffffff; border: 1px solid #e5e7eb; box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.10); border-radius: 16px; padding: 2.25rem 2rem 1.85rem; text-align: center; position: relative; }
-    .auth-features { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 1.35rem 0 0; padding-top: 1.15rem; border-top: 1px solid #f1f5f9; font-size: 11.5px; color: #64748b; }
+    .auth-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; width: 100%; padding: 2rem 1.5rem; position: relative; background-color: var(--bg-auth); background-image: radial-gradient(var(--auth-dots) 1px, transparent 1px); background-size: 22px 22px; }
+    .auth-box-modern { width: 100%; max-width: 410px; background: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.10); border-radius: 16px; padding: 2.25rem 2rem 1.85rem; text-align: center; position: relative; }
+    .auth-features { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 1.35rem 0 0; padding-top: 1.15rem; border-top: 1px solid var(--border-auth); font-size: 11.5px; color: #64748b; }
     .auth-feat-item { display: inline-flex; align-items: center; gap: 4px; }
     .auth-brand-lockup { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; margin: 0 auto 1.6rem; }
-    .auth-brand-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: #111827; }
-    .auth-title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; color: #111827; margin: 0 0 0.45rem; }
-    .auth-subtitle { font-size: 0.875rem; color: #4b5563; margin: 0 0 1.75rem; line-height: 1.5; }
-    .btn-github-startup { background: #18181b; color: #ffffff; border: 1px solid #18181b; border-radius: 10px; padding: 0.8rem 1.25rem; font-family: inherit; font-size: 0.9rem; font-weight: 600; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.6rem; cursor: pointer; transition: background-color 0.15s ease, transform 0.12s ease; }
-    .btn-github-startup:hover { background: #27272a; }
+    .auth-brand-text { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text-primary); }
+    .auth-title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary); margin: 0 0 0.45rem; }
+    .auth-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1.75rem; line-height: 1.5; }
+    .btn-github-startup { background: var(--primary); color: #ffffff; border: 1px solid var(--border-focus); border-radius: 10px; padding: 0.8rem 1.25rem; font-family: inherit; font-size: 0.9rem; font-weight: 600; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.6rem; cursor: pointer; transition: background-color 0.15s ease, transform 0.12s ease; }
+    .btn-github-startup:hover { background: var(--primary-hover); }
     .btn-github-startup:active { transform: scale(0.985); }
-    .auth-device-pill-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem 1.25rem; margin-top: 1.25rem; text-align: center; }
-    .code-pill { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 800; letter-spacing: 0.2em; color: #111827; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px; padding: 0.6rem 1rem; display: inline-block; margin: 0.75rem 0; user-select: all; }
-    .pulse-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #18181b; margin-right: 0.4rem; animation: typingPulse 1.8s infinite; }
-    .pat-toggle-link { font-size: 0.8rem; color: #6b7280; cursor: pointer; transition: color 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 1.5rem; }
-    .pat-toggle-link:hover { color: #111827; }
+    .auth-device-pill-card { background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem 1.25rem; margin-top: 1.25rem; text-align: center; }
+    .code-pill { font-family: var(--font-mono); font-size: 1.85rem; font-weight: 800; letter-spacing: 0.2em; color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-active); border-radius: 10px; padding: 0.6rem 1rem; display: inline-block; margin: 0.75rem 0; user-select: all; }
+    .pulse-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); margin-right: 0.4rem; animation: typingPulse 1.8s infinite; }
+    .pat-toggle-link { font-size: 0.8rem; color: var(--text-muted); cursor: pointer; transition: color 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 1.5rem; }
+    .pat-toggle-link:hover { color: var(--text-primary); }
 
     /* MODAL & COMMAND PALETTE OVERRIDE */
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.32) !important; backdrop-filter: blur(4px) !important; opacity: 1 !important; pointer-events: auto !important; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-box { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; max-width: 480px; width: 100%; padding: 1.75rem; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16); color: #111827; }
-    .command-palette { background: #ffffff !important; border: 1px solid #e5e7eb !important; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18) !important; }
+    .modal-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; max-width: 480px; width: 100%; padding: 1.75rem; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16); color: var(--text-primary); }
+    .command-palette { background: var(--bg-surface) !important; border: 1px solid var(--border-subtle) !important; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18) !important; }
 
     /* UTILITY */
     .hidden { display: none !important; }
@@ -3750,9 +3861,9 @@ export class DesktopServer {
     <div id="screenAuth" class="auth-container ${initialStep === 'LANDING' || initialStep === 'AUTH' ? '' : 'hidden'}">
       <div class="auth-box-modern">
         <div class="auth-brand-lockup">
-          <svg width="32" height="24" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Codiwi Logo">
-            <path d="M12.5 2L3 11.5C1.5 13 1.5 15.5 3 17L10.5 24.5C12 26 14.5 26 16 24.5L26.5 14L22.5 10L13.5 19L7.5 13L15.5 5H27.5L30.5 2H12.5Z" fill="#111111"/>
-            <path d="M31.5 30L41 20.5C42.5 19 42.5 16.5 41 15L33.5 7.5C32 6 29.5 6 28 7.5L17.5 18L21.5 22L30.5 13L36.5 19L28.5 27H16.5L13.5 30H31.5Z" fill="#111111"/>
+          <svg width="32" height="24" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Codiwi Logo" style="color: var(--text-heading);">
+            <path d="M12.5 2L3 11.5C1.5 13 1.5 15.5 3 17L10.5 24.5C12 26 14.5 26 16 24.5L26.5 14L22.5 10L13.5 19L7.5 13L15.5 5H27.5L30.5 2H12.5Z" fill="currentColor"/>
+            <path d="M31.5 30L41 20.5C42.5 19 42.5 16.5 41 15L33.5 7.5C32 6 29.5 6 28 7.5L17.5 18L21.5 22L30.5 13L36.5 19L28.5 27H16.5L13.5 30H31.5Z" fill="currentColor"/>
           </svg>
           <span class="auth-brand-text">Codiwi</span>
         </div>
@@ -3760,20 +3871,20 @@ export class DesktopServer {
         <h1 class="auth-title">Sign in to Codiwi</h1>
         <p class="auth-subtitle">Collaborate across local folders and GitHub in real time.</p>
 
-        <div id="authSavedUserBox" style="display:none; margin-bottom:1rem; padding:10px 12px; background:#fafafa; border:1px solid #e4e4e7; border-radius:9px; text-align:left;">
+        <div id="authSavedUserBox" style="display:none; margin-bottom:1rem; padding:10px 12px; background:var(--bg-sidebar); border:1px solid var(--border-panel); border-radius:9px; text-align:left;">
           <div style="display:flex; align-items:center; justify-content:space-between;">
             <div style="display:flex; align-items:center; gap:9px;">
               <img id="authSavedUserAvatar" src="" style="width:28px; height:28px; border-radius:50%; border:1px solid #d4d4d8;" />
               <div>
-                <div id="authSavedUserName" style="font-size:13px; font-weight:600; color:#111111;"></div>
-                <div id="authSavedUserLogin" style="font-size:11.5px; color:#71717a;"></div>
+                <div id="authSavedUserName" style="font-size:13px; font-weight:600; color:var(--text-heading);"></div>
+                <div id="authSavedUserLogin" style="font-size:11.5px; color:var(--text-hint);"></div>
               </div>
             </div>
             <button type="button" class="btn btn-secondary" style="height:28px; padding:0 10px; font-size:12px;" onclick="resumeSavedSession()">Resume →</button>
           </div>
         </div>
 
-        <div id="authInlineError" style="display:none; margin-bottom:1rem; padding:9px 12px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#b91c1c; font-size:12.5px; text-align:left; line-height:1.4;"></div>
+        <div id="authInlineError" style="display:none; margin-bottom:1rem; padding:9px 12px; background:var(--danger-bg); border:1px solid var(--danger-border); border-radius:8px; color:var(--danger-text); font-size:12.5px; text-align:left; line-height:1.4;"></div>
 
         <button id="authBtnDeviceFlow" type="button" class="btn-github-startup" onclick="startProfessionalGithubLogin()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
@@ -3783,21 +3894,21 @@ export class DesktopServer {
         </button>
 
         <div id="authDeviceCodeBox" class="auth-device-pill-card" style="display:none;">
-          <div style="font-size:11px; color:#71717a; text-transform:uppercase; font-weight:600; letter-spacing:0.06em;">Enter code on GitHub</div>
+          <div style="font-size:11px; color:var(--text-hint); text-transform:uppercase; font-weight:600; letter-spacing:0.06em;">Enter code on GitHub</div>
           <div id="authDeviceUserCode" class="code-pill">----</div>
-          <div style="font-size:12.5px; color:#52525b; margin-bottom:12px;">Copied to clipboard.</div>
+          <div style="font-size:12.5px; color:var(--text-label); margin-bottom:12px;">Copied to clipboard.</div>
           <div style="display:flex; justify-content:center; margin-bottom:10px;">
             <a id="authDeviceVerifyLink" href="https://github.com/login/device" onclick="openExternalSafe(this.href); return false;" class="btn btn-secondary" style="height:32px; font-size:12.5px;">Open GitHub ↗</a>
           </div>
-          <div style="font-size:12px; color:#52525b; display:flex; align-items:center; justify-content:center;">
+          <div style="font-size:12px; color:var(--text-label); display:flex; align-items:center; justify-content:center;">
             <span class="pulse-dot"></span> Waiting for authorization...
           </div>
         </div>
 
         <div id="authOAuthWaitingBox" class="auth-device-pill-card" style="display:none;">
-          <div style="font-size:14px; font-weight:600; color:#111111; margin-bottom:4px;">Signing in via browser</div>
-          <div style="font-size:12.5px; color:#71717a; margin-bottom:10px;">Approve Codiwi on GitHub to continue.</div>
-          <div style="font-size:12px; color:#52525b; display:flex; align-items:center; justify-content:center;">
+          <div style="font-size:14px; font-weight:600; color:var(--text-heading); margin-bottom:4px;">Signing in via browser</div>
+          <div style="font-size:12.5px; color:var(--text-hint); margin-bottom:10px;">Approve Codiwi on GitHub to continue.</div>
+          <div style="font-size:12px; color:var(--text-label); display:flex; align-items:center; justify-content:center;">
             <span class="pulse-dot"></span> Waiting for browser callback...
           </div>
         </div>
@@ -3807,10 +3918,10 @@ export class DesktopServer {
               <span>Use personal access token</span>
               <span id="patToggleIcon">↓</span>
             </a>
-            <div id="patSectionCollapse" style="display:none; margin-top:10px; padding:12px; background:#fafafa; border:1px solid #e4e4e7; border-radius:8px; text-align:left;">
+            <div id="patSectionCollapse" style="display:none; margin-top:10px; padding:12px; background:var(--bg-sidebar); border:1px solid var(--border-panel); border-radius:8px; text-align:left;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <label class="label" style="margin:0; font-size:12px;">GitHub PAT (<code style="color:#111111;">repo</code> scope)</label>
-                <a href="https://github.com/settings/tokens/new?scopes=repo,read:user,user:email&description=Codiwi" onclick="openExternalSafe(this.href); return false;" style="color:#52525b; font-size:11.5px; text-decoration:underline;">Create ↗</a>
+                <label class="label" style="margin:0; font-size:12px;">GitHub PAT (<code style="color:var(--text-heading);">repo</code> scope)</label>
+                <a href="https://github.com/settings/tokens/new?scopes=repo,read:user,user:email&description=Codiwi" onclick="openExternalSafe(this.href); return false;" style="color:var(--text-label); font-size:11.5px; text-decoration:underline;">Create ↗</a>
               </div>
               <div style="display:flex; gap:6px;">
                 <input id="authPatTokenInput" class="input" type="password" placeholder="ghp_..." style="height:34px;" />
@@ -3858,16 +3969,16 @@ export class DesktopServer {
         </div>
 
         <div id="sidebarRepoList" class="sb-scroll">
-          <div style="padding:12px 8px; font-size:12px; color:#6b7280;">Loading...</div>
+          <div style="padding:12px 8px; font-size:12px; color:var(--text-muted);">Loading...</div>
         </div>
 
         <div class="sb-footer">
           <div style="display:flex; align-items:center; gap:9px; min-width:0;">
             <img id="sbUserAvatar" src="" class="user-avatar" style="display:none;" />
             <div id="sbUserPlaceholder" class="avatar-placeholder">C</div>
-            <span id="headerUserName" style="font-size:12.5px; font-weight:500; color:#111827; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">@user</span>
+            <span id="headerUserName" style="font-size:12.5px; font-weight:500; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">@user</span>
           </div>
-          <button type="button" class="btn-link" style="font-size:12px; color:#6b7280; flex-shrink:0;" title="Sign out of Codiwi" onclick="handleLogout()">Sign out</button>
+          <button type="button" class="btn-link" style="font-size:12px; color:var(--text-muted); flex-shrink:0;" title="Sign out of Codiwi" onclick="handleLogout()">Sign out</button>
         </div>
       </aside>
 
@@ -3893,7 +4004,7 @@ export class DesktopServer {
             <div class="pane-medium">
               <div id="pendingProjects" role="status" aria-live="polite"></div>
               <div id="projectsHubList">
-                <div style="padding:32px 0; color:#6b7280; font-size:13px;">Loading projects...</div>
+                <div style="padding:32px 0; color:var(--text-muted); font-size:13px;">Loading projects...</div>
               </div>
             </div>
           </div>
@@ -3904,7 +4015,7 @@ export class DesktopServer {
           <div class="pane-header">
             <div class="pane-title">
               <button type="button" class="btn-back" onclick="goToProjectsHome()">← My Projects</button>
-              <span style="color:#d1d5db;">/</span>
+              <span style="color:var(--text-separator);">/</span>
               <span id="repoDetailTitle" style="font-family:var(--font-mono); font-size:13px;">owner/repo</span>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
@@ -3913,14 +4024,14 @@ export class DesktopServer {
           </div>
           <div class="pane-body">
             <div class="pane-narrow setup-panel">
-              <div id="repoDetailMeta" style="font-size:12.5px; color:#6b7280; margin-bottom:20px;">Repository details</div>
+              <div id="repoDetailMeta" style="font-size:12.5px; color:var(--text-muted); margin-bottom:20px;">Repository details</div>
 
               <!-- Already connected on this PC -->
               <div id="repoDetailConnectedBox" class="hidden">
                 <div class="flat-section" style="padding-top:0;">
                   <div class="label">Connected folder</div>
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                    <code id="repoDetailLocalPath" style="font-family:var(--font-mono); font-size:12.5px; color:#111827;"></code>
+                    <code id="repoDetailLocalPath" style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-primary);"></code>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="openFolderInExplorer(document.getElementById('repoDetailLocalPath').innerText)">Open Folder</button>
                   </div>
                 </div>
@@ -3969,15 +4080,15 @@ export class DesktopServer {
           <div class="pane-header">
             <div class="pane-title">
               <button type="button" class="btn-back" onclick="goToProjectsHome()">← My Projects</button>
-              <span style="color:#d1d5db;">/</span>
+              <span style="color:var(--text-separator);">/</span>
               <span>New project</span>
             </div>
           </div>
           <div class="pane-body">
             <div class="pane-narrow setup-panel">
               <div style="margin-bottom:20px;">
-                <h2 style="font-size:19px; font-weight:600; color:#111827; margin:0 0 4px; letter-spacing:-0.02em;">Create a project</h2>
-                <p style="font-size:13px; color:#6b7280; margin:0;">Just name your project — your folder and synced workspace are set up automatically.</p>
+                <h2 style="font-size:19px; font-weight:600; color:var(--text-primary); margin:0 0 4px; letter-spacing:-0.02em;">Create a project</h2>
+                <p style="font-size:13px; color:var(--text-muted); margin:0;">Just name your project — your folder and synced workspace are set up automatically.</p>
               </div>
 
               <div class="tab-bar">
@@ -3989,7 +4100,7 @@ export class DesktopServer {
                 <label class="label">Select existing repository</label>
                 <input id="repoSearchInput" class="input" type="text" placeholder="Filter repositories..." oninput="filterRepoList()" style="margin-bottom:6px;" />
                 <div id="repoListContainer" class="repo-list-container">
-                  <div style="padding:16px; text-align:center; color:#6b7280; font-size:12.5px;">Loading repositories...</div>
+                  <div style="padding:16px; text-align:center; color:var(--text-muted); font-size:12.5px;">Loading repositories...</div>
                 </div>
               </div>
 
@@ -4042,7 +4153,7 @@ export class DesktopServer {
           <div class="pane-header dashboard-header">
             <div class="pane-title">
               <button type="button" class="btn-back" onclick="goToProjectsHome()">← Projects</button>
-              <span style="color:#d1d5db;">/</span>
+              <span style="color:var(--text-separator);">/</span>
               <span id="dashProjTitle">Project</span>
               <span id="dashRepoBadge" class="status-badge" style="font-family:var(--font-mono);">owner/repo</span>
             </div>
@@ -4085,15 +4196,15 @@ export class DesktopServer {
                 </div>
               </div>
 
-              <div id="githubReconnectBanner" class="hidden" style="margin-bottom:16px; padding:11px 16px; border:1px solid #fecaca; background:#fef2f2; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="font-size:13px; color:#991b1b;">
+              <div id="githubReconnectBanner" class="hidden" style="margin-bottom:16px; padding:11px 16px; border:1px solid var(--danger-border); background:var(--danger-bg); border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div style="font-size:13px; color:var(--danger-text-strong);">
                   <strong>GitHub session expired.</strong> Sign in again to load repositories, invite teammates, and push changes.
                 </div>
                 <button type="button" class="btn btn-sm" onclick="handleLogout()">Sign in again</button>
               </div>
 
-              <div id="pendingApprovalBanner" class="hidden" style="margin-bottom:16px; padding:12px 16px; border:1px solid #fde68a; background:#fffbeb; border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="font-size:13px; color:#92400e;">
+              <div id="pendingApprovalBanner" class="hidden" style="margin-bottom:16px; padding:12px 16px; border:1px solid var(--warning-border); background:var(--warning-bg); border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div style="font-size:13px; color:var(--warning-text);">
                   <strong id="pendingApprovalBannerCount">1 teammate</strong> wants to join this project.
                 </div>
                 <button type="button" class="btn btn-sm" onclick="switchDashboardTab('team')">Review →</button>
@@ -4108,12 +4219,12 @@ export class DesktopServer {
                   <button type="button" class="btn btn-secondary btn-sm" data-action="push" onclick="syncGitHubRepo(this.dataset.action)">Try again</button>
                 </div>
               </div>
-              <div id="conflictAlertBox" class="hidden" style="margin-bottom:16px; padding:12px 14px; border:1px solid #fecaca; background:#fef2f2; border-radius:10px;"></div>
+              <div id="conflictAlertBox" class="hidden" style="margin-bottom:16px; padding:12px 14px; border:1px solid var(--danger-border); background:var(--danger-bg); border-radius:10px;"></div>
 
               <div class="content-columns">
                 <div class="dash-card" style="margin-bottom:0;">
                   <div class="dash-card-hdr">
-                    <span style="font-size:13.5px; font-weight:600; color:#111827;">Recent activity</span>
+                    <span style="font-size:13.5px; font-weight:600; color:var(--text-primary);">Recent activity</span>
                     <div class="filter-pill-bar">
                       <button type="button" id="actFilterAll" class="filter-pill active" onclick="setActivityFilter('all')">All</button>
                       <button type="button" id="actFilterFiles" class="filter-pill" onclick="setActivityFilter('files')">Files &amp; Folders</button>
@@ -4122,7 +4233,7 @@ export class DesktopServer {
                   <div id="fileHistoryPanel" class="overview-notice hidden" aria-live="polite"></div>
                   <div id="dashActivityFeed" class="activity-feed">
                     <div class="activity-row">
-                      <span class="activity-path" style="color:#6b7280 !important;">Watching folder for changes...</span>
+                      <span class="activity-path" style="color:var(--text-muted) !important;">Watching folder for changes...</span>
                       <span class="activity-time">Live</span>
                     </div>
                   </div>
@@ -4130,7 +4241,7 @@ export class DesktopServer {
 
                 <div class="dash-card" style="margin-bottom:0;">
                   <div class="dash-card-hdr">
-                    <span style="font-size:13.5px; font-weight:600; color:#111827;">Team members</span>
+                    <span style="font-size:13.5px; font-weight:600; color:var(--text-primary);">Team members</span>
                     <button type="button" class="btn-link" style="font-size:12.5px;" onclick="switchDashboardTab('team')">Invite →</button>
                   </div>
                   <div id="collaboratorCountBadge" class="hidden">1</div>
@@ -4146,11 +4257,11 @@ export class DesktopServer {
 
             <!-- TAB 2: TEAM -->
             <div id="tabContentTeam" class="hidden pane-medium" style="max-width:740px;">
-              <div id="pendingRequestsCard" class="dash-card hidden" style="border-color:#fde68a; background:#fffdf7;">
+              <div id="pendingRequestsCard" class="dash-card hidden" style="border-color:var(--warning-border); background:#fffdf7;">
                 <div class="dash-card-hdr">
                   <div>
-                    <div style="font-size:14.5px; font-weight:600; color:#92400e;">Join requests</div>
-                    <div style="font-size:12px; color:#b45309; margin-top:2px;">Approve teammates to start syncing project files with them.</div>
+                    <div style="font-size:14.5px; font-weight:600; color:var(--warning-text);">Join requests</div>
+                    <div style="font-size:12px; color:var(--warning); margin-top:2px;">Approve teammates to start syncing project files with them.</div>
                   </div>
                   <span id="pendingQueuePill" class="badge-amber">0 pending</span>
                 </div>
@@ -4160,15 +4271,15 @@ export class DesktopServer {
               <div id="teamInviteCard" class="dash-card">
                 <div class="dash-card-hdr">
                   <div>
-                    <div style="font-size:14.5px; font-weight:600; color:#111827;">Invite teammates</div>
-                    <div style="font-size:12px; color:#6b7280; margin-top:2px;">Share a project link or invite someone directly on GitHub.</div>
+                    <div style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Invite teammates</div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Share a project link or invite someone directly on GitHub.</div>
                   </div>
                 </div>
 
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; background:#fafbfc; border:1px solid #eceef2; border-radius:9px; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; background:var(--bg-app); border:1px solid var(--border-card); border-radius:9px; margin-bottom:14px;">
                   <div>
-                    <div style="font-size:13px; font-weight:600; color:#111827;">Approve join requests manually</div>
-                    <div style="font-size:12px; color:#6b7280;">Choose who gets access when someone opens your invite link.</div>
+                    <div style="font-size:13px; font-weight:600; color:var(--text-primary);">Approve join requests manually</div>
+                    <div style="font-size:12px; color:var(--text-muted);">Choose who gets access when someone opens your invite link.</div>
                   </div>
                   <button id="toggleRequireApprovalBtn" type="button" class="switch-btn on" aria-label="Approve join requests manually" onclick="toggleApprovalPolicy()">
                     <span class="switch-thumb"></span>
@@ -4181,7 +4292,7 @@ export class DesktopServer {
                   <button type="button" class="btn btn-secondary" onclick="revokeAndRegenerateInvite()">New link</button>
                 </div>
 
-                <div style="padding-top:14px; border-top:1px solid #f1f3f5;">
+                <div style="padding-top:14px; border-top:1px solid var(--border-soft);">
                   <div class="label" style="font-size:13px; font-weight:600;">Invite by GitHub username</div>
                   <div style="display:flex; gap:8px;">
                     <input id="teamCollabUsername" class="input" type="text" placeholder="github-username" onkeydown="if(event.key==='Enter') addGithubCollaborator('teamCollabUsername')" />
@@ -4192,7 +4303,7 @@ export class DesktopServer {
 
               <div class="dash-card">
                 <div class="dash-card-hdr">
-                  <div style="font-size:14.5px; font-weight:600; color:#111827;">Team members &amp; devices</div>
+                  <div style="font-size:14.5px; font-weight:600; color:var(--text-primary);">Team members &amp; devices</div>
                 </div>
                 <div id="approvedMembersList" style="margin-bottom:8px;"></div>
                 <div id="teamDeviceList">
@@ -4217,10 +4328,10 @@ export class DesktopServer {
                 <div id="settingsGhStatus" class="hidden"></div>
                 <button id="settingsGhBtn" type="button" class="hidden"></button>
 
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; background:#fafbfc; border:1px solid #eceef2; border-radius:9px; margin-bottom:16px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 12px; background:var(--bg-app); border:1px solid var(--border-card); border-radius:9px; margin-bottom:16px;">
                   <div>
-                    <div style="font-size:13px; font-weight:600; color:#111827;">Automatic GitHub backup</div>
-                    <div style="font-size:12px; color:#6b7280;">Backs up the project to its Codiwi branch while the project leader’s app is running.</div>
+                    <div style="font-size:13px; font-weight:600; color:var(--text-primary);">Automatic GitHub backup</div>
+                    <div style="font-size:12px; color:var(--text-muted);">Backs up the project to its Codiwi branch while the project leader’s app is running.</div>
                   </div>
                   <button id="toggleAutoGitBtn" type="button" class="switch-btn on" aria-label="Automatic GitHub backup" onclick="toggleAutoGitSync()">
                     <span class="switch-thumb"></span>
@@ -4231,13 +4342,13 @@ export class DesktopServer {
                 <textarea id="ignoreRulesEditor" class="input" style="font-family:var(--font-mono); font-size:12px; height:86px; resize:vertical; line-height:1.45;" placeholder="node_modules/&#10;dist/&#10;.env"></textarea>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
                   <button type="button" class="btn btn-secondary" onclick="saveIgnoreRules()">Save rules</button>
-                  <span id="ignoreSaveStatus" style="font-size:12px; color:#6b7280;"></span>
+                  <span id="ignoreSaveStatus" style="font-size:12px; color:var(--text-muted);"></span>
                 </div>
               </div>
 
               <div id="windowsStartupCard" class="dash-card hidden">
                 <div class="label">Windows startup and tray</div>
-                <p style="font-size:12.5px; color:#6b7280; margin:0 0 9px;">Closing the window keeps your projects syncing in the system tray.</p>
+                <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 9px;">Closing the window keeps your projects syncing in the system tray.</p>
                 <label style="display:block; margin-bottom:8px;"><input id="windowsStartup" type="checkbox" data-preference="enabled" onchange="saveWindowsPreference(this.dataset.preference, this)" /> Start Codiwi when I sign in to Windows</label>
                 <label style="display:block;"><input id="windowsStartInTray" type="checkbox" data-preference="startInTray" onchange="saveWindowsPreference(this.dataset.preference, this)" /> Start Codiwi minimized</label>
               </div>
@@ -4248,15 +4359,15 @@ export class DesktopServer {
                   <input id="settingsPublicRelayInput" class="input" type="text" placeholder="wss://your-relay.example/ws" />
                   <button type="button" class="btn btn-secondary" onclick="saveRelayConfiguration()">Save</button>
                 </div>
-                <p style="font-size:12px; color:#6b7280; margin-bottom:0;">New projects use this relay when it is available. Local relay <span id="settingsLanRelayText"></span></p>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:0;">New projects use this relay when it is available. Local relay <span id="settingsLanRelayText"></span></p>
               </details>
               <div class="dash-card">
-                <div style="padding-top:14px; border-top:1px solid #f1f3f5; display:flex; justify-content:space-between; align-items:center;">
+                <div style="padding-top:14px; border-top:1px solid var(--border-soft); display:flex; justify-content:space-between; align-items:center;">
                   <div>
-                    <div style="font-size:13.5px; font-weight:600; color:#111827;">Remove project from Codiwi</div>
-                    <div style="font-size:12px; color:#6b7280;">Your local folder and files on disk remain untouched.</div>
+                    <div style="font-size:13.5px; font-weight:600; color:var(--text-primary);">Remove project from Codiwi</div>
+                    <div style="font-size:12px; color:var(--text-muted);">Your local folder and files on disk remain untouched.</div>
                   </div>
-                  <button type="button" class="btn btn-secondary" style="color:#dc2626;" onclick="removeCurrentProject()">Remove</button>
+                  <button type="button" class="btn btn-secondary" style="color:var(--danger);" onclick="removeCurrentProject()">Remove</button>
                 </div>
               </div>
             </div>
@@ -4268,15 +4379,15 @@ export class DesktopServer {
           <div class="pane-header">
             <div class="pane-title">
               <button type="button" class="btn-back" onclick="goToProjectsHome()">← My Projects</button>
-              <span style="color:#d1d5db;">/</span>
+              <span style="color:var(--text-separator);">/</span>
               <span id="joinProjectNameDisplay">Join with link</span>
             </div>
           </div>
           <div class="pane-body">
             <div class="pane-narrow setup-panel">
               <div style="margin-bottom:20px;">
-                <h2 style="font-size:19px; font-weight:600; color:#111827; margin:0 0 4px; letter-spacing:-0.02em;">Join a shared project</h2>
-                <p id="joinHostNameDisplay" style="font-size:13px; color:#6b7280; margin:0;">Paste an invite link from a teammate to create your folder and start syncing.</p>
+                <h2 style="font-size:19px; font-weight:600; color:var(--text-primary); margin:0 0 4px; letter-spacing:-0.02em;">Join a shared project</h2>
+                <p id="joinHostNameDisplay" style="font-size:13px; color:var(--text-muted); margin:0;">Paste an invite link from a teammate to create your folder and start syncing.</p>
               </div>
 
               <div class="form-group">
@@ -4285,8 +4396,8 @@ export class DesktopServer {
                 <input id="joinTokenInput" type="hidden" value="${joinToken || ''}" />
               </div>
 
-              <div id="joinGithubRepoDisplay" style="display:none; padding:9px 12px; background:#f9fafb; border:1px solid #eceef2; border-radius:8px; margin-bottom:18px; font-size:12.5px; color:#4b5563;">
-                Project: <strong id="joinGithubRepoText" style="font-family:var(--font-mono); font-weight:600; color:#111827;"></strong>
+              <div id="joinGithubRepoDisplay" style="display:none; padding:9px 12px; background:var(--bg-surface-elevated); border:1px solid var(--border-card); border-radius:8px; margin-bottom:18px; font-size:12.5px; color:var(--text-secondary);">
+                Project: <strong id="joinGithubRepoText" style="font-family:var(--font-mono); font-weight:600; color:var(--text-primary);"></strong>
               </div>
 
               <div id="joinDestinationPreview" class="overview-notice hidden"></div>
@@ -4334,27 +4445,27 @@ export class DesktopServer {
 
   <!-- GITHUB AUTHENTICATION & PAT MODAL -->
   <div id="modalGithubAuth" class="modal-overlay hidden">
-    <div class="modal-box" style="max-width:500px; background:#ffffff; border:1px solid #e4e4e7;">
+    <div class="modal-box" style="max-width:500px; background:var(--bg-surface); border:1px solid var(--border-panel);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
         <div>
-          <div style="font-size:1.1rem; font-weight:700; color:#111111;">Connect GitHub Account</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--text-heading);">Connect GitHub Account</div>
           <div style="font-size:0.78rem; color:var(--text-muted);">Authorize Codiwi to access your repositories</div>
         </div>
         <button type="button" class="btn-link" style="color:var(--text-muted); font-size:1.2rem; line-height:1;" onclick="closeGithubModal()">✕</button>
       </div>
 
       <div class="info-card" style="margin-bottom:1rem;">
-        <div style="font-weight:700; font-size:0.85rem; color:#111111; margin-bottom:0.35rem;">Browser OAuth Sign-In</div>
+        <div style="font-weight:700; font-size:0.85rem; color:var(--text-heading); margin-bottom:0.35rem;">Browser OAuth Sign-In</div>
         <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.75rem;">Recommended 1-click sign-in through github.com and codiwi.com.</p>
         <button type="button" class="btn" style="width:100%;" onclick="closeGithubModal(); startProfessionalGithubLogin();">Continue with GitHub</button>
       </div>
 
       <div class="info-card" style="margin-bottom:1rem;">
-        <div style="font-weight:700; font-size:0.85rem; color:#111111; margin-bottom:0.35rem;">GitHub Device Code</div>
+        <div style="font-weight:700; font-size:0.85rem; color:var(--text-heading); margin-bottom:0.35rem;">GitHub Device Code</div>
         <button id="btnStartDeviceFlow" type="button" class="btn btn-secondary" style="width:100%;" onclick="startDeviceCodeFlow()">Get Verification Code</button>
-        <div id="deviceCodeBox" style="display:none; margin-top:0.75rem; background:#ffffff; border:1px solid #e4e4e7; border-radius:8px; padding:0.85rem; text-align:center;">
+        <div id="deviceCodeBox" style="display:none; margin-top:0.75rem; background:var(--bg-surface); border:1px solid var(--border-panel); border-radius:8px; padding:0.85rem; text-align:center;">
           <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:0.35rem;">Enter this code on GitHub:</div>
-          <div id="deviceUserCode" style="font-size:1.6rem; font-weight:800; font-family:var(--font-mono); color:#111111; letter-spacing:0.15em; margin-bottom:0.6rem;">----</div>
+          <div id="deviceUserCode" style="font-size:1.6rem; font-weight:800; font-family:var(--font-mono); color:var(--text-heading); letter-spacing:0.15em; margin-bottom:0.6rem;">----</div>
           <a id="deviceVerifyLink" href="https://github.com/login/device" target="_blank" class="btn" style="display:inline-block; text-decoration:none; width:auto; font-size:0.82rem; padding:0.4rem 0.85rem;">Open github.com/login/device ↗</a>
           <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.4rem;">Waiting for authorization (updates automatically)...</div>
         </div>
@@ -4363,7 +4474,7 @@ export class DesktopServer {
       <div class="info-card" style="margin-bottom:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
           <label class="label" style="margin-bottom:0;">Personal Access Token</label>
-          <a href="https://github.com/settings/tokens/new?scopes=repo,read:user,user:email&description=Codiwi+Desktop" target="_blank" style="font-size:0.75rem; color:#52525b; text-decoration:none; font-weight:600;">+ Generate Token ↗</a>
+          <a href="https://github.com/settings/tokens/new?scopes=repo,read:user,user:email&description=Codiwi+Desktop" target="_blank" style="font-size:0.75rem; color:var(--text-label); text-decoration:none; font-weight:600;">+ Generate Token ↗</a>
         </div>
         <div style="display:flex; gap:0.5rem;">
           <input id="modalGhPatInput" class="input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
@@ -4375,12 +4486,12 @@ export class DesktopServer {
 
   <!-- GOOGLE OAUTH CONFIGURATION MODAL -->
   <div id="modalGoogleConfig" class="modal-overlay hidden">
-    <div class="modal-box" style="background:#ffffff; border:1px solid #e4e4e7;">
-      <div style="font-size:1.1rem; font-weight:700; color:#111111; margin-bottom:0.5rem;">Google OAuth Configuration</div>
+    <div class="modal-box" style="background:var(--bg-surface); border:1px solid var(--border-panel);">
+      <div style="font-size:1.1rem; font-weight:700; color:var(--text-heading); margin-bottom:0.5rem;">Google OAuth Configuration</div>
       <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5; margin-bottom:1rem;">
         Configure Google OAuth credentials in your environment or continue with GitHub sign-in.
       </p>
-      <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:8px; padding:0.85rem; font-family:monospace; font-size:0.78rem; color:#111111; margin-bottom:1.25rem;">
+      <div style="background:var(--bg-sidebar); border:1px solid var(--border-panel); border-radius:8px; padding:0.85rem; font-family:monospace; font-size:0.78rem; color:var(--text-heading); margin-bottom:1.25rem;">
         GOOGLE_CLIENT_ID=your-google-client-id<br/>
         GOOGLE_CLIENT_SECRET=your-google-client-secret<br/>
         Redirect URI: http://127.0.0.1:7995/api/auth/google/callback
@@ -4391,12 +4502,12 @@ export class DesktopServer {
 
   <!-- RELEASE NOTES MODAL -->
   <div id="modalWhatsNew" class="modal-overlay hidden">
-    <div class="modal-box" style="max-width:520px; background:#ffffff; border:1px solid #e4e4e7;">
+    <div class="modal-box" style="max-width:520px; background:var(--bg-surface); border:1px solid var(--border-panel);">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.25rem;">
         <div>
           <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.25rem;">
             <span class="status-badge" style="font-weight:700;">v0.1.1</span>
-            <span style="font-size:1.1rem; font-weight:700; color:#111111;">What's New in Codiwi</span>
+            <span style="font-size:1.1rem; font-weight:700; color:var(--text-heading);">What's New in Codiwi</span>
           </div>
           <div style="font-size:0.8rem; color:var(--text-muted);">Real-Time Codebase Synchronization</div>
         </div>
@@ -4405,16 +4516,16 @@ export class DesktopServer {
 
       <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.85rem; line-height:1.5; margin-bottom:1.5rem;">
         <div style="display:flex; gap:0.85rem; align-items:flex-start;">
-          <div style="color:#111111;">${icons.zap(18)}</div>
+          <div style="color:var(--text-heading);">${icons.zap(18)}</div>
           <div>
-            <div style="font-weight:700; color:#111111;">Minimalist White Workspace</div>
+            <div style="font-weight:700; color:var(--text-heading);">Minimalist White Workspace</div>
             <div style="color:var(--text-secondary); font-size:0.8rem;">1-screen workspace setup to create GitHub repositories, auto-create local folders, and invite teammates.</div>
           </div>
         </div>
         <div style="display:flex; gap:0.85rem; align-items:flex-start;">
-          <div style="color:#111111;">${icons.gitBranch(18)}</div>
+          <div style="color:var(--text-heading);">${icons.gitBranch(18)}</div>
           <div>
-            <div style="font-weight:700; color:#111111;">Hybrid Delta Relay + Git Checkpoints</div>
+            <div style="font-weight:700; color:var(--text-heading);">Hybrid Delta Relay + Git Checkpoints</div>
             <div style="color:var(--text-secondary); font-size:0.8rem;">Real-time file replication plus clean rebase/autostash GitHub checkpoints across every collaborator's machine.</div>
           </div>
         </div>
@@ -4507,9 +4618,9 @@ export class DesktopServer {
 
     function toggleTheme() {
       var doc = document.documentElement;
-      var current = doc.getAttribute('data-theme');
-      var next = current === 'light' ? 'dark' : 'light';
+      var next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       doc.setAttribute('data-theme', next);
+      document.cookie = 'codiwi-theme=' + next + '; path=/; max-age=31536000; SameSite=Lax';
       showToast('Switched to ' + next + ' theme', false);
     }
 
